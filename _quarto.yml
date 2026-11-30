@@ -1,0 +1,114 @@
+# CTM Projects: every project that came out of the Erasmus+ project CTM, in one place.
+# Published at https://erasmus-ctm.github.io/thematicProjects/
+#
+#   quarto preview                    # this site only (fast, for writing)
+#   python _tools/build.py            # full site incl. the copied courses -> _site/
+#
+# Every project is a folder with a README.md (metadata as a bullet list, see
+# _tools/make_overviews.py). Before each render that script turns the README into the
+# project's overview page index.qmd (generated, not in git).
+#
+# One page per university (<UNI>/index.qmd, linked from the logos on the start page):
+#   AAU   Calculus/, LinearAlgebra/      thematic projects (task sheets as .qmd)
+#   DTU   DTU/SmallProjects, DTU/LargeProjects   imported from the old CTM site at DTU
+#   NTNU  NTNU/Projects (+ copy of the course in NTNU/Matematikk3A, own Quarto project)
+#   UiO   UiO/Projects  (+ copy of the book in UiO/LinearAlgebraBook, own Quarto project)
+#   LU    LU/Projects   (+ copy of the Python crash course in LU/PythonCrashCourse)
+#   RUB   RUB/Projects  (the tutorials themselves are in RUBTutorials/)
+# The copies and the RUB tutorials are Quarto projects of their own. They are not part
+# of this render; _tools/build.py renders or copies them into _site/.
+project:
+  type: website
+  output-dir: _site
+  pre-render: python _tools/make_overviews.py
+  render:
+    - index.qmd
+    - all.qmd
+    - "AAU/*.qmd"
+    - "Calculus/**/*.qmd"
+    - "LinearAlgebra/**/*.qmd"
+    - "DTU/**/*.qmd"
+    - "DTU/**/*.ipynb"
+    - "NTNU/*.qmd"
+    - "NTNU/Projects/**/*.qmd"
+    - "UiO/*.qmd"
+    - "UiO/Projects/**/*.qmd"
+    - "LU/*.qmd"
+    - "LU/Projects/**/*.qmd"
+    - "RUB/*.qmd"
+    - "RUB/Projects/**/*.qmd"
+  resources:
+    - Theme/*.png          # dark logo is only referenced from styles.css
+    - "Theme/logos/*.svg"  # university logos (start page uses raw HTML)
+    - "Theme/logos/*.png"
+    - "DTU/**/*.csv"       # data files the DTU notebooks read
+
+website:
+  title: "CTM Projects"
+  description: "Projects that use mathematics in real applications, from the Erasmus+ project CTM."
+  favicon: Theme/ctm-icon.png
+  page-navigation: false   # no previous/next links: logos -> university -> project
+  site-url: https://erasmus-ctm.github.io/thematicProjects
+  repo-url: https://github.com/Erasmus-CTM/thematicProjects
+  sidebar:
+    style: floating
+    logo: Theme/ctm-logo.png
+    logo-alt: "CTM Projects, home"
+    title: false
+    search: true
+    collapse-level: 1
+    tools:
+      - icon: house
+        href: "https://erasmus-ctm.github.io/"
+        aria-label: "CTM website"
+      - icon: github
+        href: "https://github.com/Erasmus-CTM/thematicProjects"
+        aria-label: "GitHub"
+    contents:
+      - text: "Home"
+        href: index.qmd
+      - text: "All projects"
+        href: all.qmd
+      - text: "NTNU"
+        href: NTNU/index.qmd
+      - text: "Lund University"
+        href: LU/index.qmd
+      - text: "Aalborg University"
+        href: AAU/index.qmd
+      - text: "DTU"
+        href: DTU/index.qmd
+      - text: "University of Oslo"
+        href: UiO/index.qmd
+      - text: "Ruhr University Bochum"
+        href: RUB/index.qmd
+  page-footer:
+    left: |
+      ![](/Theme/eu-cofunded.svg){.ctm-eu-logo fig-alt="Co-funded by the European Union"}
+    center: |
+      Funded by the European Union. Views and opinions expressed are however those of
+      the author(s) only and do not necessarily reflect those of the European Union or
+      the European Education and Culture Executive Agency (EACEA). Neither the European
+      Union nor EACEA can be held responsible for them.
+    right: |
+      Erasmus+ project 2023-1-NO01-KA220-HED-000166744 ·
+      Licence of each project: see its overview page
+
+format:
+  html:
+    theme:
+      light: [default, Theme/ctm-light.scss]
+      dark:  [default, Theme/ctm-dark.scss]
+    respect-user-color-scheme: true
+    toc: true
+    toc-title: "Contents"
+    css: styles.css
+    code-fold: false
+
+# Python in the browser: the thematic projects (Calculus/, LinearAlgebra/) use
+# CTM Assessment (pyodide-interaktiv), switched on in their _metadata.yml.
+# The DTU notebooks do not need it.
+
+execute:
+  enabled: false           # notebooks are shown with their stored outputs
+
+lang: en

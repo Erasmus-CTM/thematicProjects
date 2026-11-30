@@ -1,0 +1,17 @@
+---
+title: "Aalborg University"
+subtitle: "Denmark · Thematic projects"
+toc: false
+---
+
+![](/Theme/logos/aau.svg){.ctm-unilogo .ctm-logo-light fig-alt="AAU logo"}![](/Theme/logos/aau-dark.svg){.ctm-unilogo .ctm-logo-dark fig-alt="AAU logo"}
+
+Thematic projects for first-year engineering and science students in calculus and
+linear algebra. Each project starts from an application, for example road planning,
+bridge vibrations or wind turbines, and works through it with mathematics and Python.
+The task sheets are in Danish, several also in English, and run Python directly in the
+browser.
+
+## Projects
+
+{{< include _projects.md >}}

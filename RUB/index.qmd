@@ -1,0 +1,16 @@
+---
+title: "Ruhr University Bochum"
+subtitle: "Germany · Interactive tutorials"
+toc: false
+---
+
+![](/Theme/logos/rub.svg){.ctm-unilogo .ctm-logo-light fig-alt="RUB logo"}![](/Theme/logos/rub-dark.svg){.ctm-unilogo .ctm-logo-dark fig-alt="RUB logo"}
+
+Interactive tutorials on curve sketching, matrices and statistics, in German and
+English. Students run Python directly in the browser and get immediate feedback on
+their answers, so nothing needs to be installed. A further tutorial shows how to write
+such interactive material with Quarto.
+
+## Projects
+
+{{< include _projects.md >}}

@@ -1,0 +1,18 @@
+---
+title: "Norwegian University of Science and Technology"
+subtitle: "Norway · Matematikk 3A"
+toc: false
+---
+
+![](/Theme/logos/ntnu.svg){.ctm-unilogo .ctm-logo-light fig-alt="NTNU logo"}![](/Theme/logos/ntnu-dark.svg){.ctm-unilogo .ctm-logo-dark fig-alt="NTNU logo"}
+
+Course notes for *Matematikk 3A*, a course on numerical methods, linear algebra and
+optimisation for engineering students. Each week starts from a guiding question and
+ends with a project in which the students apply the methods with Python. The course is
+in Norwegian, and its examples and exercises run directly in the browser.
+
+[Open the course](Matematikk3A/index.html){.btn .btn-primary}
+
+## Projects
+
+{{< include _projects.md >}}

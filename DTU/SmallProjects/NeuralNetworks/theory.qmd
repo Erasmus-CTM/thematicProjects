@@ -1,0 +1,447 @@
+---
+title: "Theory"
+---
+
+---
+jupytext:
+  text_representation:
+    extension: .md
+    format_name: myst
+    format_version: 0.13
+    jupytext_version: 1.17.3
+---
+
+## Pyodide note (Python directly in the browser)
+
+The code in this Notebook is intended to be run locally on your own computer and not directly in the browser via Pyodide. The reason is that we use `scikit-learn` to download the full MNIST dataset. This is a data-heavy operation that involves downloading a large file, which is not readily supported or practical in a browser-based environment like Pyodide.
+
+## Digital images
+
+```ipython3
+import matplotlib.pyplot as plt
+import numpy as np
+from sklearn.datasets import fetch_openml
+# Fetch MNIST (784 = 28x28 pixels)
+mnist = fetch_openml('mnist_784', version=1, as_frame=False)
+X, y = mnist.data, mnist.target.astype('int64')
+```
+
+```ipython3
+plt.figure(figsize=(12, 12))
+plt.subplot(221)
+plt.imshow(X[0].reshape(28, 28), cmap='gray')
+plt.title(f"Digit: {y[0]}")
+plt.subplot(222)
+plt.imshow(X[1].reshape(28, 28), cmap='gray')
+plt.title(f"Digit: {y[1]}")
+plt.subplot(223)
+plt.imshow(X[2].reshape(28, 28), cmap='gray')
+plt.title(f"Digit: {y[2]}")
+plt.subplot(224)
+plt.imshow(X[3].reshape(28, 28), cmap='gray')
+plt.title(f"Digit: {y[3]}")
+# show the plot
+plt.show()
+```
+
+## Vector-valued functions
+
+Let $d,k \in \mathbb{N}$. A vector-valued function of several variables is a function of the form
+
+\begin{equation*}
+        \pmb{f} \colon \operatorname{dom}(\pmb{f}) \to \mathbb{R}^k, \text{\; where }\operatorname{dom}(\pmb{f}) \subseteq \mathbb{R}^d.
+\end{equation*}
+
+Thus a vector-valued function $\pmb{f} = \pmb{x} \mapsto \pmb{f}(\pmb{x})$ has:
+* Input (domain): vectors $\pmb{x}$ in $\mathbb{R}^d$
+* Output (codomain): vectors $\pmb{f}(\pmb{x})$ in $\mathbb{R}^k$
+
+### Input $\pmb{x}_0$
+
+```ipython3
+# Show the third image from the training set
+x0 = X[2].reshape(28, 28)
+plt.figure(figsize=(7, 7))
+plt.imshow(x0, cmap='gray')
+plt.axis('off')
+plt.show()
+```
+
+### Output $\pmb{f}(\pmb{x}_0)$
+
+* Output:  
+
+<p style="text-align: center;">"This is the digit 4"</p>
+
+---
+
+* Ideal output:
+
+\begin{equation*}
+         \pmb{f}(\pmb{x}_0) = \begin{bmatrix} 0 \\ 0 \\ 0 \\ 0 \\ 1 \\ 0 \\ 0 \\ 0 \\ 0 \\ 0 \end{bmatrix} 
+\end{equation*}
+
+<p style="text-align: center;">This means: "100% sure that this is the digit 4"</p>
+
+---
+
+* More realistic output:
+
+\begin{equation*}
+         \pmb{f}(\pmb{x}_0) = \begin{bmatrix} 0.01 \\ 0.03 \\ 0.01 \\ 0.01 \\ 0.87 \\ 0.01 \\ 0.01 \\ 0.03 \\ 0.01 \\ 0.01 \end{bmatrix} 
+\end{equation*}
+
+<p style="text-align: center;">This means: "87% sure that this is the digit 4. Small probability (3%) that it is 1 or 7."</p>
+
+---
+
+* In any case: **The output is a vector of probabilities in $\mathbb{R}^{10}$. Therefore $\operatorname{co\text{-}dom}(\pmb{f})=\mathbb{R}^{10}$**.
+
+### What about the input?
+
+It is actually a matrix of size 28x28:
+
+$$
+%\tiny
+\scriptsize
+\begin{bmatrix}
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 67 & 232 & 39 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 62 & 81 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 120 & 180 & 39 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 126 & 163 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 2 & 153 & 210 & 40 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 220 & 163 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 27 & 254 & 162 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 222 & 163 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 183 & 254 & 125 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 46 & 245 & 163 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 198 & 254 & 56 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 120 & 254 & 163 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 23 & 231 & 254 & 29 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 159 & 254 & 120 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 163 & 254 & 216 & 16 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 159 & 254 & 67 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 14 & 86 & 178 & 248 & 254 & 91 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 159 & 254 & 85 & 0 & 0 & 0 & 47 & 49 & 116 & 144 & 150 & 241 & 243 & 234 & 179 & 241 & 252 & 40 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 150 & 253 & 237 & 207 & 207 & 207 & 253 & 254 & 250 & 240 & 198 & 143 & 91 & 28 & 5 & 233 & 250 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 119 & 177 & 177 & 177 & 177 & 177 & 98 & 56 & 0 & 0 & 0 & 0 & 0 & 102 & 254 & 220 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 169 & 254 & 137 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 169 & 254 & 57 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 169 & 254 & 57 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 169 & 255 & 94 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 169 & 254 & 96 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 169 & 254 & 153 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 169 & 255 & 153 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 96 & 254 & 153 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0
+\end{bmatrix}
+$$
+
+But it is not immediately a (column) vector!
+
+We can turn it into a vector by stacking the image rows on top of each other. This is called *flattening* the image in Python.
+
+```ipython3
+# Print as a column with 784 numbers
+print("\nColumn representation of the image (784 numbers):")
+x0.reshape(784,1)
+```
+
+So we can think of the input as vectors in $\mathbb{R}^{784}$! That is,
+
+### An AI function
+
+**The AI is a vector-valued function with $d=784$, $k=10$.**
+
+In machine learning, the function is called a model, and the specific AI function typically depends on thousands or millions of parameters (called weights). For each set of parameters/weights we get a new AI function. Such functions (also deep neural networks) are not particularly complicated, but often long to write explicitly. They are built from
+
+* Composition of simple vector-valued functions $\pmb{g} \circ \pmb{h}$
+* The simple functions are usually only:
+        1. Affine vector-valued functions $\pmb{x} \mapsto A \pmb{x} + \pmb{b}$ (the elements of the matrix $A$ and the vector $\pmb{b}$ are the parameters/weights)
+        2. A non-linear activation function, e.g. ReLU.
+
+The number of compositions $\pmb{g}_1 \circ \pmb{g}_2 \circ \pmb{g}_3 \circ \cdots \circ \pmb{g}_N$ describes the network's **depth**.
+
+## Neural networks
+
+What do these "AI functions" look like?
+
+### General notation for a feedforward ReLU network
+
+A feedforward network computes the output by sequentially passing the input through a series of layers. For each layer $\ell$, we first compute a **pre-activation** (also called **logits**), $z^{(\ell)}$, followed by an **activation** (or **hidden state**), $h^{(\ell)}$.
+
+\begin{equation*}
+\begin{aligned}
+&h^{(0)} = x \in \mathbb{R}^{n_0} &&\text{(Input)}\\
+&z^{(\ell)} = W_\ell h^{(\ell-1)} + b_\ell, && \ell = 1,2,\dots,L &&\text{(Logits)}\\
+&h^{(\ell)} =
+\begin{cases}
+\sigma (z^{(\ell)}), & \ell < L, \\
+z^{(\ell)}, & \ell = L,
+\end{cases}
+&&\text{(Activation)}
+\end{aligned}
+\end{equation*}
+
+where
+
+* $h^{(0)}$ is the input vector $x$.
+* $W_\ell \in \mathbb{R}^{n_\ell \times n_{\ell-1}}$ is the weight matrix for layer $\ell$.
+* $b_\ell \in \mathbb{R}^{n_\ell}$ is the bias vector.
+* $\sigma:\mathbb{R}\to\mathbb{R}$ is a non-linear activation function (applied coordinate-wise), typically **ReLU**:
+
+\begin{equation*}
+    \sigma(z) = \max(0,z)
+    \quad\text{(ReLU)}
+\end{equation*}
+
+* $n_0=d$ is the input dimension, $n_L=k$ the output dimension. 
+
+We say briefly that the network is of **the form** $n_0 \to n_1 \to \cdots \to n_L$. 
+
+The network's overall function $\Phi: \mathbb{R}^d \to \mathbb{R}^k$ gives the final output:
+
+\begin{equation*}
+\Phi(x) = z^{(L)} = W_L h^{(L-1)} + b_L,
+\end{equation*}
+
+since the last layer here is linear (without ReLU activation).
+
+![A neural network](../images/DNN_example_crop.png)
+
+### Shallow network (one hidden layer with L=2)
+
+For a **shallow** network $\Phi:\mathbb{R}^2\to\mathbb{R}$ with one hidden layer of size $n$:
+
+\begin{equation*}
+\Phi(x) = W_2  \, \sigma(W_1 x + b_1) + b_2,
+\end{equation*}
+
+where
+
+* $x \in \mathbb{R}^2$,
+* $W_1 \in \mathbb{R}^{n\times 2},\ b_1 \in \mathbb{R}^{n},$
+* $W_2 \in \mathbb{R}^{1\times n},\ b_2 \in \mathbb{R}.$
+
+**Illustration of the layers**:
+
+\begin{equation*}
+h^{(0)} \xrightarrow{W_1,b_1} z^{(1)} \xrightarrow{\sigma} h^{(1)}
+\xrightarrow{W_2,b_2} z^{(2)} \xrightarrow{\sigma} h^{(2)} \xrightarrow{W_3,b_3} z^{(3)} = \Phi(x)
+\end{equation*}
+
+Each ReLU layer partitions the space into *linear regions* determined by the equations $ (W_\ell h^{(\ell-1)} + b_\ell)_i = 0 $, so $\Phi$ is a **piecewise linear function** on $\mathbb{R}^d$.
+
+### General formula for a ReLU network with $L=3$
+
+We consider a function
+
+\begin{equation*}
+\Phi:\mathbb{R}^{n_0}\to\mathbb{R}^{n_3}
+\end{equation*}
+defined as a **fully connected network** with two hidden layers:
+
+\begin{equation*}
+\begin{aligned}
+h^{(0)} &= x \in \mathbb{R}^{n_0}, \\[2pt]
+z^{(1)} &= W_1 h^{(0)} + b_1,\\
+h^{(1)} &= \sigma \bigl(z^{(1)}\bigr), \\[4pt]
+z^{(2)} &= W_2 h^{(1)} + b_2,\\
+h^{(2)} &= \sigma \bigl(z^{(2)}\bigr), \\[4pt]
+z^{(3)} &= W_3 h^{(2)} + b_3,\\
+h^{(3)} &= z^{(3)}.
+\end{aligned}
+\end{equation*}
+
+where $n_0 = d$, $n_3 = k$, and
+
+* $W_1 \in \mathbb{R}^{n_1\times n_0},\ b_1\in\mathbb{R}^{n_1}$
+* $W_2 \in \mathbb{R}^{n_2\times n_1},\ b_2\in\mathbb{R}^{n_2}$
+* $W_3 \in \mathbb{R}^{n_3\times n_2},\ b_3\in\mathbb{R}^{n_3}$
+
+The overall functional expression becomes:
+
+\begin{equation*}
+\Phi(x)
+= W_3 \, \sigma \bigl(W_2 \, \sigma(W_1 x + b_1) + b_2 \bigr) + b_3.
+\end{equation*}
+
+**Example**: For a concrete network with two input variables and one output of the form $2 \to n_1 \to n_2 \to 1$:
+
+\begin{equation*}
+\Phi(x_1,x_2)
+= W_3  \,\sigma \Big(W_2 \, \sigma \big(W_1
+\begin{bmatrix}x_1 \\ x_2\end{bmatrix} + b_1\big) + b_2\Big) + b_3,
+\end{equation*}
+
+where the dimensions are
+
+\begin{equation*}
+W_1 \in \mathbb{R}^{n_1\times2},\quad
+W_2 \in \mathbb{R}^{n_2\times n_1},\quad
+W_3 \in \mathbb{R}^{1\times n_2}.
+\end{equation*}
+
+### Networks and training directly in SKLearn
+
+We want to find an "AI function" 
+
+\begin{equation*}
+\Phi : \mathbb{R}^{784} \to \mathbb{R}^{10}
+\end{equation*}
+
+that can classify an image of a handwritten digit as well as possible.
+
+In the code below, this is built as a ReLU network with two hidden layers, giving a total depth of $L=3$. The shape of the network is $784 \to 256 \to 128 \to 10$. Thus the weight matrices have sizes
+
+\begin{equation*}
+\begin{aligned}
+&W_1 \in \mathbb{R}^{256 \times 784}, \quad b_1 \in \mathbb{R}^{256}, \\
+&W_2 \in \mathbb{R}^{128 \times 256}, \quad b_2 \in \mathbb{R}^{128}, \\
+&W_3 \in \mathbb{R}^{10 \times 128}, \quad b_3 \in \mathbb{R}^{10}.
+\end{aligned}
+\end{equation*}
+
+```ipython3
+from sklearn.model_selection import train_test_split
+from sklearn.neural_network import MLPClassifier
+
+# Normalize to [0,1]
+X = X / 255.0
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=1/7, random_state=42
+)
+
+# DNN with the same “size” as the PyTorch example
+clf = MLPClassifier(
+    hidden_layer_sizes=(256, 128),  # two hidden layers
+    activation='relu',
+    solver='adam',
+    batch_size=64,
+    learning_rate_init=1e-3,
+    max_iter=6,
+    verbose=True
+)
+```
+
+#### Network size
+
+> How many parameters are there?
+
+##### Answer
+
+The total number of parameters for the network is:
+
+* Layer 1: (784 inputs × 256 neurons) + 256 biases = 200.704 + 256 = 200.960
+* Layer 2: (256 inputs × 128 neurons) + 128 biases = 32.768 + 128 = 32.896
+* Layer 3: (128 inputs × 10 neurons) + 10 biases = 1.280 + 10 = 1.290
+
+Total: 200.960 + 32.896 + 1.290 = 235.146
+
+#### Training via SKLearn
+
+We find the optimal values of all parameters in the $\Phi$ function by training the model with the `fit` method:
+
+```ipython3
+# Train
+clf.fit(X_train, y_train)
+```
+
+#### Prediction on a single image
+
+We can now use this function on a single input image to get a prediction. Let's take a single image from our test set and see what the model predicts.
+
+```ipython3
+image_index = 2 # Choose an image (input)
+input_image = X_test[image_index:image_index+1] # Format (1, 784)
+true_label = y_test[image_index]
+
+probability_vector = clf.predict_proba(input_image) # Get the probability vector
+predicted_label = clf.predict(input_image) # Make prediction 
+
+print(input_image)
+print(true_label)
+print(probability_vector)
+print(predicted_label)
+```
+
+#### Overall prediction
+
+The overall percentage of images in the test set that the model classified correctly can be found by:
+
+```ipython3
+# Overall evaluation
+print("Test accuracy:", clf.score(X_test, y_test))
+```
+
+#### Visualization of predictions
+
+To get a better sense of how the model behaves, we can visualize its predictions on individual images from the test set. The function below plots the image, the true label, the predicted label, and a bar chart of the predicted probabilities for each class. This is useful for seeing when the model is confident and when it is uncertain.
+
+```ipython3
+def show_images_with_mlp_probabilities(clf, X_test, y_test, X_test_orig, 
+                                       num_images=5, only_incorrect=False,
+                                       image_shape=(8,8)):
+    # Predict full test set
+    pred_labels = clf.predict(X_test)
+    probas = clf.predict_proba(X_test)
+
+    # Select indices
+    all_indices = np.arange(len(X_test))
+    if only_incorrect:
+        indices = all_indices[pred_labels != y_test][:num_images]
+    else:
+        indices = all_indices[:num_images]
+
+    plt.figure(figsize=(12, 6))
+
+    for i, idx in enumerate(indices):
+        # --- Image plot ---
+        plt.subplot(2, num_images, i + 1)
+        img = X_test_orig[idx].reshape(image_shape)
+        plt.imshow(img, cmap='gray')
+        plt.title(f"Idx {idx}\nTrue {y_test[idx]}\nPred {pred_labels[idx]}")
+        plt.axis('off')
+
+        # --- Probability distribution ---
+        plt.subplot(2, num_images, num_images + i + 1)
+
+        p = probas[idx]
+
+        classes = np.arange(len(p))
+        colors = [
+            "red" if c == y_test[idx] else
+            ("green" if c == pred_labels[idx] else "blue")
+            for c in classes
+        ]
+
+        plt.bar(classes, p, color=colors)
+        plt.xticks(classes)
+        plt.ylim(0, 1)
+        plt.xlabel("Class")
+        plt.ylabel("Probability")
+
+    plt.tight_layout()
+    plt.show()
+
+show_images_with_mlp_probabilities(
+    clf, 
+    X_test, 
+    y_test, 
+    X_test_orig=X_test, 
+    only_incorrect=False,
+    num_images=5,
+    image_shape=(28,28)
+)    
+```
+
+```ipython3
+show_images_with_mlp_probabilities(
+    clf, 
+    X_test, 
+    y_test, 
+    X_test_orig=X_test, 
+    only_incorrect=True,
+    num_images=5,
+    image_shape=(28,28)
+)    
+```

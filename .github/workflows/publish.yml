@@ -1,0 +1,46 @@
+# Builds the site with _tools/build.py and publishes it on GitHub Pages
+# (https://erasmus-ctm.github.io/thematicProjects/).
+# One-time setup: Settings -> Pages -> Source: "GitHub Actions".
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.11.9
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # The NTNU course and the book run Python while rendering.
+      - run: pip install jupyter numpy scipy matplotlib pandas sympy pyyaml
+      - run: python _tools/build.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

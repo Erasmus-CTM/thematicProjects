@@ -1,0 +1,84 @@
+project:
+  type: website
+
+lang: nb
+
+filters:
+  - path: _extensions/ctm-assessment/tab-ids.lua
+    at: pre-ast
+  - ctm-assessment
+
+website:
+  title: "Matematikk 3A"
+  page-footer:
+    border: true
+    center: >-
+      Publisert under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en).
+  sidebar:
+    style: "docked"
+    contents:
+      - text: "Forside"
+        file: index.qmd
+
+      - text: "IDE / Readme"
+        file: pages/page1.qmd
+
+      - section: "Tall og algoritmer"
+        contents:
+          - text: "Uke 1 – regnetid, binære tall og tall på datamaskiner"
+            file: pages/page2.qmd
+          - text: "Uke 2 – fikspunktiterasjon"
+            file: pages/page4.qmd
+
+      - section: "Numerisk lineær algebra"
+        contents:
+          - text: "Uke 3 – vektorrom, kolonnerom og nullrom"
+            file: pages/uke3.qmd
+          - text: "Uke 4 – ortogonalitet, QR og minste kvadrater"
+            file: pages/uke4.qmd
+          - text: "Uke 5 – egenverdier og gjentatt matrisemultiplikasjon"
+            file: pages/uke5.qmd
+          - text: "Uke 6 – iterative metoder for lineære systemer"
+            file: pages/uke6.qmd
+          - text: "Uke 7 – singulærverdidekomposisjon"
+            file: pages/uke7.qmd
+
+      - section: "Optimering"
+        contents:
+          - text: "Uke 8 – introduksjon til optimering"
+            file: pages/uke8.qmd
+          - text: "Uke 9 – gradientmetoden og søk uten deriverte"
+            file: pages/uke9.qmd
+          - text: "Uke 10 – Newtons metode"
+            file: pages/uke10.qmd
+          - text: "Uke 11 – lineær programmering"
+            file: pages/uke11.qmd
+          - text: "Uke 12 – optimering med likhetsbetingelser og Lagranges metode"
+            file: pages/uke12.qmd
+
+      - section: "Projects"
+        contents:
+          - pages/project_week1.qmd
+          - pages/project_week2.qmd
+          - pages/project_week3.qmd
+          - pages/project_week4.qmd
+          - pages/project_week5.qmd
+          - pages/project_week6.qmd
+          - pages/project_week7.qmd
+          - pages/project_week9.qmd
+          - pages/project_week10.qmd
+          - pages/project_week11.qmd
+          - pages/project_week12.qmd
+
+      - section: "Eksamensoppgaver"
+        contents:
+          - text: "Flyttall og numerisk stabilitet"
+            file: pages/page5.qmd
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+
+ctm-assessment:
+  markdown-lint: true

@@ -4,12 +4,7 @@ lang: da
 engine: markdown
 format:
   html:
-    embed-resources: true
     code-fold: true
-    include-after-body:
-      ../../../aux/footerDA.html
-filters:
- - pyodide
 crossref:
   sec-prefix: Delopgave
 ---

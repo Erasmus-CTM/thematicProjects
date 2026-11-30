@@ -1,0 +1,17 @@
+---
+title: "Lund University"
+subtitle: "Sweden · Python crash course"
+toc: false
+---
+
+![](/Theme/logos/lu.png){.ctm-unilogo .ctm-logo-light fig-alt="LU logo"}![](/Theme/logos/lu-dark.png){.ctm-unilogo .ctm-logo-dark fig-alt="LU logo"}
+
+A Python crash course for mathematics students, with lecture notes, slides and
+exercises. It needs no previous programming experience and introduces Python as a tool
+for mathematical work. The course is in English.
+
+[Open the course](PythonCrashCourse/index.html){.btn .btn-primary}
+
+## Projects
+
+{{< include _projects.md >}}

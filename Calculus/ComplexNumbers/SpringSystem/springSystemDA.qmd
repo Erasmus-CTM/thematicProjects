@@ -4,17 +4,12 @@ lang: da
 engine: markdown
 format:
   html:
-    embed-resources: true
     code-fold: true
-    include-after-body:
-      ../../../aux/footerDA.html
     include-in-header:
       - text: |
           <meta name=viewport content="width=device-width,initial-scale=1">
           <meta charset="utf-8">
           <script type="text/javascript" src="https://www.geogebra.org/apps/deployggb.js"></script>
-filters:
- - pyodide
 crossref:
   sec-prefix: Delopgave
 ---

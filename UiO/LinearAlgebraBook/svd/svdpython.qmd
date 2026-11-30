@@ -1,0 +1,25 @@
+## Some useful Python commands
+
+We will consider an application of the SVD to image analysis. 
+
+{{< include svdpythoncommon.qmd >}}
+
+\medskip Below is a description of some Python commands that may be useful. 
+$A$ is here a two-dimensional \texttt{numpy} array.
+The `linalg.matrix_rank` function in `numpy` returns the rank of $A$, and can be invoked in two ways:
+```{python}
+#| eval: false
+r=np.linalg.matrix_rank(A)
+r=np.linalg.matrix_rank(A,tol=epsilon)
+```
+The second line here requires some explanation.
+We are used to finding the rank by row reducing the matrix, and counting the number of pivot columns. 
+The entries in a matrix are sensitive to roundoff errors, however. The effect of these can be that, after row reduction, it may look like 
+the matrix has full rank, even if this is not the case. 
+Instead we can use the fact that the rank equals the number of singular values greater than 0. 
+Python applies this procedure, and assumes that $\sigma_j > 0$ if $\sigma_j > \epsilon$ for a given tolerance $\epsilon > 0$. 
+This tolerance is set on the second line above (\texttt{tol=epsilon}).
+
+The function `U,S,V = linalg.svd(A)` in `numpy` returns the singular value decomposition of `A`, i.e., it returns
+The three matrices on the right hand side in a decomposition `A=USV`.
+Note the difference from the mathematical definition $A=U\Sigma V^T$ in that the matrix $V$ is not transposed!

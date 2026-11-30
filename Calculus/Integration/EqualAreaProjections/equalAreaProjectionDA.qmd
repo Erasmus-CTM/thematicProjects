@@ -2,11 +2,6 @@
 title: "Arealtro kort"
 lang: da
 engine: markdown
-format:
-  html:
-    embed-resources: true
-    include-after-body:
-      ../../../aux/footerDA.html
 crossref:
   sec-prefix: Delopgave
 ---

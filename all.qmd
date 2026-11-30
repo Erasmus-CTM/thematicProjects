@@ -1,0 +1,9 @@
+---
+title: "All projects"
+toc: false
+---
+
+Every project of all six universities, sorted by subject. Open a subject to see its
+projects; click a project for its overview page.
+
+{{< include _all-projects.md >}}

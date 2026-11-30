@@ -1,0 +1,26 @@
+---
+title: "Technical University of Denmark"
+subtitle: "Denmark · Small and large projects"
+toc: false
+---
+
+![](/Theme/logos/dtu.svg){.ctm-unilogo .ctm-logo-light fig-alt="DTU logo"}![](/Theme/logos/dtu-dark.svg){.ctm-unilogo .ctm-logo-dark fig-alt="DTU logo"}
+
+Small and large projects for first-year mathematics, written as Jupyter notebooks in
+English. They range from a single concept, such as the gradient method, to applications
+like PageRank, computed tomography or self-driving cars. Every overview page lists the
+learning objectives and the Python packages, and the notebooks can be downloaded and run
+in Jupyter.
+
+## Small projects
+
+Each small project covers one mathematical concept, usually with a theory part and a
+project notebook.
+
+{{< include _small.md >}}
+
+## Large projects
+
+Each large project combines modelling and computation and takes two to three weeks.
+
+{{< include _large.md >}}

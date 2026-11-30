@@ -1,0 +1,7 @@
+U,S1,V = np.linalg.svd(A)
+plt.plot(S1)
+BR = (255*np.random.rand(256,256)).round()
+U,S2,V = np.linalg.svd(BR)
+plt.plot(S2)
+plt.legend(['Marilyn Monroe image','Random image'])
+plt.show()

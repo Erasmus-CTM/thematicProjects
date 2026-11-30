@@ -1,0 +1,4 @@
+# Python in the browser for the {pyodide-python} cells (pyodide-interaktiv,
+# part of CTM Assessment in _extensions/).
+filters:
+  - ctm-assessment

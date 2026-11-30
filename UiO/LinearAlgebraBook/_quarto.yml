@@ -1,0 +1,12 @@
+project:
+  type: default
+
+filters:
+  - quizdown
+  - pyodide-interaktiv
+pyodide:
+  pdf-fallback: true
+  pdf-autoexec: true
+
+website: 
+  site-url: "https://erasmus-ctm.github.io/linalg-project/"

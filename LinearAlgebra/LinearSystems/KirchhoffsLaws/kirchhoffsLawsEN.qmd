@@ -4,12 +4,7 @@ lang: en-GB
 engine: markdown
 format:
   html:
-    embed-resources: false
     code-fold: true
-    include-after-body:
-      ../../../aux/footerEN.html
-filters:
-   - pyodide
 crossref:
   sec-prefix: Exercise
 ---

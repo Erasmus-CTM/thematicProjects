@@ -1,1 +1,23 @@
-_extensions/
+# Quarto
+/.quarto/
+/_site/
+**/*.quarto_ipynb
+
+# Overview pages generated from README.md by _tools/make_overviews.py
+/Calculus/*/*/index.qmd
+/LinearAlgebra/*/*/index.qmd
+/DTU/*/*/index.qmd
+/NTNU/Projects/*/index.qmd
+/UiO/Projects/*/index.qmd
+/LU/Projects/*/index.qmd
+/RUB/Projects/*/index.qmd
+/*/_projects.md
+/DTU/_small.md
+/DTU/_large.md
+/_all-projects.md
+
+# Python
+__pycache__/
+
+# Extensions copied in by _tools/build.py (from _extensions/)
+/NTNU/Matematikk3A/_extensions/

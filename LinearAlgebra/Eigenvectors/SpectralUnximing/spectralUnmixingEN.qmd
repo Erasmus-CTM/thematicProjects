@@ -2,12 +2,6 @@
 title: "Spectral unmixing"
 lang: en-GB
 engine: markdown
-format:
-  html:
-    embed-resources: true
-    standalone: true
-    include-after-body:
-      ../../../aux/footerEN.html
 crossref:
   sec-prefix: Exercise
 ---

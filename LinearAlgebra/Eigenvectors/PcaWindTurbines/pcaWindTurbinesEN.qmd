@@ -3,12 +3,7 @@ title: "Principal component analysis"
 lang: en-GB
 format:
   html:
-    embed-resources: true
     code-fold: true
-    include-after-body:
-      ../../../aux/footerEN.html
-filters:
- - pyodide
 crossref:
   sec-prefix: Exercise
 ---

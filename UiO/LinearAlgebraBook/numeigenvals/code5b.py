@@ -1,0 +1,5 @@
+t = np.linspace(-4,10,100).reshape((-1,1))
+V = t**(np.arange(4,-1,-1).reshape((1,-1)))
+vals = V @ np.poly(A).reshape((-1,1))
+plt.plot( t, vals )
+plt.show()

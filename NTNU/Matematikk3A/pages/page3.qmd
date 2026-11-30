@@ -1,0 +1,27 @@
+---
+title: "Del 3 – exercise test quarto plugins"
+---
+
+## Math exercise
+
+```{math-exercise}
+#| label: math-test-1
+#| caption: Enkel algebra
+#| vars: x
+
+Hva er $2+3$? _[5]
+```
+
+## Python exercise
+
+```{py-exercise}
+#| label: python-test-1
+#| caption: Implementer addisjon
+
+def add(a, b):
+    pass
+
+## TESTS ##
+assert add(1, 2) == 3, "add(1, 2) skal gi 3"
+assert add(-1, 1) == 0, "add(-1, 1) skal gi 0"
+```
