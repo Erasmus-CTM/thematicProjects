@@ -9,40 +9,40 @@ Thinking makes sense of Mathematics* (2024–2026), in which students work on
 mathematics with Python. Choose a university to see its material.
 
 <!-- Raw HTML: pandoc would wrap the links into one <p>, the grid needs them as
-     direct children. Each logo has a light and a dark version (Theme/logos/). -->
+     direct children. Each logo has a light and a dark version (website/Theme/logos/). -->
 ```{=html}
 <div class="ctm-unis">
-<a class="ctm-uni" href="NTNU/index.html">
-<span class="ctm-uni-logo"><img class="ctm-logo-light" src="Theme/logos/ntnu.svg" alt="NTNU logo"><img class="ctm-logo-dark" src="Theme/logos/ntnu-dark.svg" alt="NTNU logo"></span>
+<a class="ctm-uni" href="website/NTNU.html">
+<span class="ctm-uni-logo"><img class="ctm-logo-light" src="website/Theme/logos/ntnu.svg" alt="NTNU logo"><img class="ctm-logo-dark" src="website/Theme/logos/ntnu-dark.svg" alt="NTNU logo"></span>
 <strong>Norwegian University of Science and Technology</strong>
 <span class="ctm-uni-country">Norway</span>
 </a>
-<a class="ctm-uni" href="LU/index.html">
-<span class="ctm-uni-logo"><img class="ctm-logo-light" src="Theme/logos/lu.png" alt="Lund University logo"><img class="ctm-logo-dark" src="Theme/logos/lu-dark.png" alt="Lund University logo"></span>
+<a class="ctm-uni" href="website/LU.html">
+<span class="ctm-uni-logo"><img class="ctm-logo-light" src="website/Theme/logos/lu.png" alt="Lund University logo"><img class="ctm-logo-dark" src="website/Theme/logos/lu-dark.png" alt="Lund University logo"></span>
 <strong>Lund University</strong>
 <span class="ctm-uni-country">Sweden</span>
 </a>
-<a class="ctm-uni" href="AAU/index.html">
-<span class="ctm-uni-logo"><img class="ctm-logo-light" src="Theme/logos/aau.svg" alt="Aalborg University logo"><img class="ctm-logo-dark" src="Theme/logos/aau-dark.svg" alt="Aalborg University logo"></span>
+<a class="ctm-uni" href="website/AAU.html">
+<span class="ctm-uni-logo"><img class="ctm-logo-light" src="website/Theme/logos/aau.svg" alt="Aalborg University logo"><img class="ctm-logo-dark" src="website/Theme/logos/aau-dark.svg" alt="Aalborg University logo"></span>
 <strong>Aalborg University</strong>
 <span class="ctm-uni-country">Denmark</span>
 </a>
-<a class="ctm-uni" href="DTU/index.html">
-<span class="ctm-uni-logo"><img class="ctm-logo-light" src="Theme/logos/dtu.svg" alt="DTU logo"><img class="ctm-logo-dark" src="Theme/logos/dtu-dark.svg" alt="DTU logo"></span>
+<a class="ctm-uni" href="website/DTU.html">
+<span class="ctm-uni-logo"><img class="ctm-logo-light" src="website/Theme/logos/dtu.svg" alt="DTU logo"><img class="ctm-logo-dark" src="website/Theme/logos/dtu-dark.svg" alt="DTU logo"></span>
 <strong>Technical University of Denmark</strong>
 <span class="ctm-uni-country">Denmark</span>
 </a>
-<a class="ctm-uni" href="UiO/index.html">
-<span class="ctm-uni-logo"><img class="ctm-logo-light" src="Theme/logos/uio.svg" alt="University of Oslo logo"><img class="ctm-logo-dark" src="Theme/logos/uio-dark.svg" alt="University of Oslo logo"></span>
+<a class="ctm-uni" href="website/UiO.html">
+<span class="ctm-uni-logo"><img class="ctm-logo-light" src="website/Theme/logos/uio.svg" alt="University of Oslo logo"><img class="ctm-logo-dark" src="website/Theme/logos/uio-dark.svg" alt="University of Oslo logo"></span>
 <strong>University of Oslo</strong>
 <span class="ctm-uni-country">Norway</span>
 </a>
-<a class="ctm-uni" href="RUB/index.html">
-<span class="ctm-uni-logo"><img class="ctm-logo-light" src="Theme/logos/rub.svg" alt="Ruhr University Bochum logo"><img class="ctm-logo-dark" src="Theme/logos/rub-dark.svg" alt="Ruhr University Bochum logo"></span>
+<a class="ctm-uni" href="website/RUB.html">
+<span class="ctm-uni-logo"><img class="ctm-logo-light" src="website/Theme/logos/rub.svg" alt="Ruhr University Bochum logo"><img class="ctm-logo-dark" src="website/Theme/logos/rub-dark.svg" alt="Ruhr University Bochum logo"></span>
 <strong>Ruhr University Bochum</strong>
 <span class="ctm-uni-country">Germany</span>
 </a>
 </div>
 ```
 
-[All projects](all.qmd) · [Sources on GitHub](https://github.com/Erasmus-CTM/thematicProjects)
+[All projects](website/all.qmd) · [Sources on GitHub](https://github.com/Erasmus-CTM/thematicProjects)

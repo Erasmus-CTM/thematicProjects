@@ -1,10 +1,13 @@
 """Build the complete site into _site/: this website plus the copied courses.
 
-    python _tools/build.py            # everything
-    python _tools/build.py --main     # only this website (same as: quarto render;
+    python website/tools/build.py            # everything
+    python website/tools/build.py --main     # only this website (same as: quarto render;
                                       # empties _site/, the copied courses are gone)
 
 Steps:
+  0. website/tools/make_overviews.py         generated pages and includes (index.qmd, _*.md).
+     Must run BEFORE quarto: on a fresh checkout quarto looks for the files to render
+     and resolves the includes before its own pre-render step.
   1. quarto render                    -> _site/  (overview pages, AAU and DTU projects)
   2. NTNU/Matematikk3A (own Quarto project, copy of github.com/aacchhee/ingmat3a_ntnu)
                                       -> _site/NTNU/Matematikk3A/
@@ -12,9 +15,6 @@ Steps:
      student version, HTML only:
         projects                      -> _site/UiO/LinearAlgebraBook/projects/
         book                          -> _site/UiO/LinearAlgebraBook/book/
-  4. Sites that come already built (their docs/ folder is in git), copied unchanged:
-        LU/PythonCrashCourse/docs     -> _site/LU/PythonCrashCourse/
-        RUBTutorials/<name>/docs      -> _site/RUBTutorials/<name>/
   4. Sites that come already built (their docs/ folder is in git), copied unchanged:
         LU/PythonCrashCourse/docs     -> _site/LU/PythonCrashCourse/
         RUBTutorials/<name>/docs      -> _site/RUBTutorials/<name>/
@@ -29,7 +29,7 @@ import shutil
 import subprocess
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).resolve().parent.parent.parent   # repository root
 SITE = ROOT / "_site"
 
 
@@ -43,6 +43,7 @@ def rel(target: pathlib.Path, start: pathlib.Path) -> str:
 
 
 def main() -> int:
+    subprocess.run([sys.executable, str(ROOT / "website" / "tools" / "make_overviews.py")], cwd=ROOT, check=True)
     quarto("render", cwd=ROOT)
     if "--main" in sys.argv:
         return 0

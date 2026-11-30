@@ -2,13 +2,15 @@
 # Published at https://erasmus-ctm.github.io/thematicProjects/
 #
 #   quarto preview                    # this site only (fast, for writing)
-#   python _tools/build.py            # full site incl. the copied courses -> _site/
+#   python website/tools/build.py     # full site incl. the copied courses -> _site/
 #
 # Every project is a folder with a README.md (metadata as a bullet list, see
-# _tools/make_overviews.py). Before each render that script turns the README into the
+# website/tools/make_overviews.py). Before each render that script turns the README into the
 # project's overview page index.qmd (generated, not in git).
 #
-# One page per university (<UNI>/index.qmd, linked from the logos on the start page):
+# Everything that belongs to the website itself is in website/: one page per university
+# (website/<UNI>.qmd, linked from the logos on the start page), all.qmd, Theme/, styles.css
+# and tools/. The folders at the top level hold the projects:
 #   AAU   Calculus/, LinearAlgebra/      thematic projects (task sheets as .qmd)
 #   DTU   DTU/SmallProjects, DTU/LargeProjects   imported from the old CTM site at DTU
 #   NTNU  NTNU/Projects (+ copy of the course in NTNU/Matematikk3A, own Quarto project)
@@ -16,43 +18,38 @@
 #   LU    LU/Projects   (+ copy of the Python crash course in LU/PythonCrashCourse)
 #   RUB   RUB/Projects  (the tutorials themselves are in RUBTutorials/)
 # The copies and the RUB tutorials are Quarto projects of their own. They are not part
-# of this render; _tools/build.py renders or copies them into _site/.
+# of this render; website/tools/build.py renders or copies them into _site/.
 project:
   type: website
   output-dir: _site
-  pre-render: python _tools/make_overviews.py
+  pre-render: python website/tools/make_overviews.py
   render:
     - index.qmd
-    - all.qmd
-    - "AAU/*.qmd"
+    - "website/*.qmd"
     - "Calculus/**/*.qmd"
     - "LinearAlgebra/**/*.qmd"
     - "DTU/**/*.qmd"
     - "DTU/**/*.ipynb"
-    - "NTNU/*.qmd"
     - "NTNU/Projects/**/*.qmd"
-    - "UiO/*.qmd"
     - "UiO/Projects/**/*.qmd"
-    - "LU/*.qmd"
     - "LU/Projects/**/*.qmd"
-    - "RUB/*.qmd"
     - "RUB/Projects/**/*.qmd"
   resources:
-    - Theme/*.png          # dark logo is only referenced from styles.css
-    - "Theme/logos/*.svg"  # university logos (start page uses raw HTML)
-    - "Theme/logos/*.png"
+    - "website/Theme/*.png"        # dark logo is only referenced from styles.css
+    - "website/Theme/logos/*.svg"  # university logos (start page uses raw HTML)
+    - "website/Theme/logos/*.png"
     - "DTU/**/*.csv"       # data files the DTU notebooks read
 
 website:
   title: "CTM Projects"
   description: "Projects that use mathematics in real applications, from the Erasmus+ project CTM."
-  favicon: Theme/ctm-icon.png
+  favicon: website/Theme/ctm-icon.png
   page-navigation: false   # no previous/next links: logos -> university -> project
   site-url: https://erasmus-ctm.github.io/thematicProjects
   repo-url: https://github.com/Erasmus-CTM/thematicProjects
   sidebar:
     style: floating
-    logo: Theme/ctm-logo.png
+    logo: website/Theme/ctm-logo.png
     logo-alt: "CTM Projects, home"
     title: false
     search: true
@@ -68,22 +65,22 @@ website:
       - text: "Home"
         href: index.qmd
       - text: "All projects"
-        href: all.qmd
+        href: website/all.qmd
       - text: "NTNU"
-        href: NTNU/index.qmd
+        href: website/NTNU.qmd
       - text: "Lund University"
-        href: LU/index.qmd
+        href: website/LU.qmd
       - text: "Aalborg University"
-        href: AAU/index.qmd
+        href: website/AAU.qmd
       - text: "DTU"
-        href: DTU/index.qmd
+        href: website/DTU.qmd
       - text: "University of Oslo"
-        href: UiO/index.qmd
+        href: website/UiO.qmd
       - text: "Ruhr University Bochum"
-        href: RUB/index.qmd
+        href: website/RUB.qmd
   page-footer:
     left: |
-      ![](/Theme/eu-cofunded.svg){.ctm-eu-logo fig-alt="Co-funded by the European Union"}
+      ![](/website/Theme/eu-cofunded.svg){.ctm-eu-logo fig-alt="Co-funded by the European Union"}
     center: |
       Funded by the European Union. Views and opinions expressed are however those of
       the author(s) only and do not necessarily reflect those of the European Union or
@@ -96,12 +93,12 @@ website:
 format:
   html:
     theme:
-      light: [default, Theme/ctm-light.scss]
-      dark:  [default, Theme/ctm-dark.scss]
+      light: [default, website/Theme/ctm-light.scss]
+      dark:  [default, website/Theme/ctm-dark.scss]
     respect-user-color-scheme: true
     toc: true
     toc-title: "Contents"
-    css: styles.css
+    css: website/styles.css
     code-fold: false
 
 # Python in the browser: the thematic projects (Calculus/, LinearAlgebra/) use

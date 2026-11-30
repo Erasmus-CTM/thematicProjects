@@ -4,16 +4,16 @@ subtitle: "Norway · Linear algebra and numerical methods"
 toc: false
 ---
 
-![](/Theme/logos/uio.svg){.ctm-unilogo .ctm-logo-light fig-alt="UIO logo"}![](/Theme/logos/uio-dark.svg){.ctm-unilogo .ctm-logo-dark fig-alt="UIO logo"}
+![](/website/Theme/logos/uio.svg){.ctm-unilogo .ctm-logo-light fig-alt="UIO logo"}![](/website/Theme/logos/uio-dark.svg){.ctm-unilogo .ctm-logo-dark fig-alt="UIO logo"}
 
 A book on linear algebra together with the numerical methods behind it, written in
 English. Its projects build on the chapters and cover topics such as eigenvalues,
 condition numbers, wavelets and image compression. Python runs directly in the browser,
 so readers can try every method as they go.
 
-[Open the book](LinearAlgebraBook/book/index.html){.btn .btn-primary}
-[All projects as a book](LinearAlgebraBook/projects/index.html){.btn .btn-outline-secondary}
+[Open the book](../UiO/LinearAlgebraBook/book/index.html){.btn .btn-primary}
+[All projects as a book](../UiO/LinearAlgebraBook/projects/index.html){.btn .btn-outline-secondary}
 
 ## Projects
 
-{{< include _projects.md >}}
+{{< include _UiO.md >}}
