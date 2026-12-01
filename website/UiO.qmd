@@ -4,7 +4,7 @@ subtitle: "Norway · Linear algebra and numerical methods"
 toc: false
 ---
 
-![](/website/Theme/logos/uio.svg){.ctm-unilogo .ctm-logo-light fig-alt="UIO logo"}![](/website/Theme/logos/uio-dark.svg){.ctm-unilogo .ctm-logo-dark fig-alt="UIO logo"}
+![](/website/Theme/logos/uio.svg){.ctm-unilogo .ctm-logo-light height="1.8cm" fig-alt="UIO logo"}[![](/website/Theme/logos/uio-dark.svg){.ctm-unilogo .ctm-logo-dark fig-alt="UIO logo"}]{.content-visible when-format="html"}
 
 A book on linear algebra together with the numerical methods behind it, written in
 English. Its projects build on the chapters and cover topics such as eigenvalues,

@@ -2,3 +2,9 @@
 # part of CTM Assessment in _extensions/).
 filters:
   - ctm-assessment
+
+# PDF (Typst): the task sheets refer to their parts with @sec-..., which Typst can only
+# do for numbered headings.
+format:
+  typst:
+    number-sections: true

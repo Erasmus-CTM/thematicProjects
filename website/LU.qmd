@@ -4,7 +4,7 @@ subtitle: "Sweden · Python crash course"
 toc: false
 ---
 
-![](/website/Theme/logos/lu.png){.ctm-unilogo .ctm-logo-light fig-alt="LU logo"}![](/website/Theme/logos/lu-dark.png){.ctm-unilogo .ctm-logo-dark fig-alt="LU logo"}
+![](/website/Theme/logos/lu.png){.ctm-unilogo .ctm-logo-light height="1.8cm" fig-alt="LU logo"}[![](/website/Theme/logos/lu-dark.png){.ctm-unilogo .ctm-logo-dark fig-alt="LU logo"}]{.content-visible when-format="html"}
 
 A Python crash course for mathematics students, with lecture notes, slides and
 exercises. It needs no previous programming experience and introduces Python as a tool

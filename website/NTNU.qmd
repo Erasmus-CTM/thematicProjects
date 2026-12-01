@@ -4,7 +4,7 @@ subtitle: "Norway · Matematikk 3A"
 toc: false
 ---
 
-![](/website/Theme/logos/ntnu.svg){.ctm-unilogo .ctm-logo-light fig-alt="NTNU logo"}![](/website/Theme/logos/ntnu-dark.svg){.ctm-unilogo .ctm-logo-dark fig-alt="NTNU logo"}
+![](/website/Theme/logos/ntnu.svg){.ctm-unilogo .ctm-logo-light height="1.8cm" fig-alt="NTNU logo"}[![](/website/Theme/logos/ntnu-dark.svg){.ctm-unilogo .ctm-logo-dark fig-alt="NTNU logo"}]{.content-visible when-format="html"}
 
 Course notes for *Matematikk 3A*, a course on numerical methods, linear algebra and
 optimisation for engineering students. Each week starts from a guiding question and

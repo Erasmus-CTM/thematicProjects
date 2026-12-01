@@ -205,7 +205,6 @@ The network's overall function $\Phi: \mathbb{R}^d \to \mathbb{R}^k$ gives the f
 
 since the last layer here is linear (without ReLU activation).
 
-![A neural network](../images/DNN_example_crop.png)
 
 ### Shallow network (one hidden layer with L=2)
 

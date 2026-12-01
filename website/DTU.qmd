@@ -4,7 +4,7 @@ subtitle: "Denmark · Small and large projects"
 toc: false
 ---
 
-![](/website/Theme/logos/dtu.svg){.ctm-unilogo .ctm-logo-light fig-alt="DTU logo"}![](/website/Theme/logos/dtu-dark.svg){.ctm-unilogo .ctm-logo-dark fig-alt="DTU logo"}
+![](/website/Theme/logos/dtu.svg){.ctm-unilogo .ctm-logo-light height="1.8cm" fig-alt="DTU logo"}[![](/website/Theme/logos/dtu-dark.svg){.ctm-unilogo .ctm-logo-dark fig-alt="DTU logo"}]{.content-visible when-format="html"}
 
 Small and large projects for first-year mathematics, written as Jupyter notebooks in
 English. They range from a single concept, such as the gradient method, to applications

@@ -4,7 +4,7 @@ subtitle: "Denmark · Thematic projects"
 toc: false
 ---
 
-![](/website/Theme/logos/aau.svg){.ctm-unilogo .ctm-logo-light fig-alt="AAU logo"}![](/website/Theme/logos/aau-dark.svg){.ctm-unilogo .ctm-logo-dark fig-alt="AAU logo"}
+![](/website/Theme/logos/aau.svg){.ctm-unilogo .ctm-logo-light height="1.8cm" fig-alt="AAU logo"}[![](/website/Theme/logos/aau-dark.svg){.ctm-unilogo .ctm-logo-dark fig-alt="AAU logo"}]{.content-visible when-format="html"}
 
 Thematic projects for first-year engineering and science students in calculus and
 linear algebra. Each project starts from an application, for example road planning,

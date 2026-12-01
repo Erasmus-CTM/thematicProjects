@@ -100,6 +100,21 @@ format:
     toc-title: "Contents"
     css: website/styles.css
     code-fold: false
+    # "Download PDF" under the table of contents: every page is also rendered as PDF (Typst,
+    # comes with Quarto, no LaTeX needed).
+    format-links:
+      - format: typst
+        text: "Download PDF"
+        icon: file-pdf
+      # Quarto adds a second link ("Typst") unless the list also holds a format name;
+      # "pdf" is not rendered, so it adds nothing and only switches that off.
+      - pdf
+  typst:
+    papersize: a4
+    margin: {x: 2cm, y: 2cm}
+    toc: false
+    filters:
+      - website/tools/typst-math.lua   # pandoc bug in LaTeX -> Typst math, see there
 
 # Python in the browser: the thematic projects (Calculus/, LinearAlgebra/) use
 # CTM Assessment (pyodide-interaktiv), switched on in their _metadata.yml.
@@ -109,3 +124,5 @@ execute:
   enabled: false           # notebooks are shown with their stored outputs
 
 lang: en
+language:
+  related-formats-title: "Download"   # heading of the PDF link (default: Other Formats)

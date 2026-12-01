@@ -45,4 +45,14 @@ mathematics with Python. Choose a university to see its material.
 </div>
 ```
 
+<!-- The tiles above are web only; the PDF gets this list. -->
+::: {.content-visible unless-format="html"}
+- [Norwegian University of Science and Technology](website/NTNU.qmd), Norway
+- [Lund University](website/LU.qmd), Sweden
+- [Aalborg University](website/AAU.qmd), Denmark
+- [Technical University of Denmark](website/DTU.qmd), Denmark
+- [University of Oslo](website/UiO.qmd), Norway
+- [Ruhr University Bochum](website/RUB.qmd), Germany
+:::
+
 [All projects](website/all.qmd) · [Sources on GitHub](https://github.com/Erasmus-CTM/thematicProjects)
