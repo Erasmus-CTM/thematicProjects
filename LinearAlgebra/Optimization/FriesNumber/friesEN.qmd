@@ -80,7 +80,7 @@ subject to $x_i\geq 0$, $y_1(h_i)\geq 0$ and $y_2(h_i)\geq 0$. We furthermore re
 
 1. Consider the ring system in @fig-antracene, and write the two sums
 $$\sum_{e_i\in E(v_3)} x_i
-\hspace{1cm}\text{og}\hspace{1cm}
+\hspace{1cm}\text{and}\hspace{1cm}
 \sum_{h_i\in \mathcal{H}} y_1(h_i)$$
 out such that all terms are visible.
 
